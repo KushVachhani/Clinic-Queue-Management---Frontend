@@ -1,0 +1,536 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #1a73e8;
+  --primary-dark: #1557b0;
+  --primary-light: #e8f0fe;
+  --white: #ffffff;
+  --gray-bg: #f5f7fa;
+  --gray-border: #e0e0e0;
+  --gray-text: #555;
+  --black: #222;
+  --badge-patient: #e8f0fe;
+  --badge-patient-text: #1a73e8;
+  --badge-receptionist: #e0f2f1;
+  --badge-receptionist-text: #0d7377;
+  --badge-doctor: #fce4ec;
+  --badge-doctor-text: #c62828;
+  --badge-admin: #222;
+  --badge-admin-text: #fff;
+  --badge-waiting: #fff8e1;
+  --badge-waiting-text: #f9a825;
+  --badge-in-progress: #e8f0fe;
+  --badge-in-progress-text: #1a73e8;
+  --badge-done: #e0f2f1;
+  --badge-done-text: #2e7d32;
+  --badge-skipped: #fce4ec;
+  --badge-skipped-text: #c62828;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--gray-bg);
+  color: var(--black);
+}
+
+/* ---- Navbar ---- */
+.navbar {
+  background: var(--primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 56px;
+  color: var(--white);
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-brand {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--white);
+}
+
+.navbar-clinic {
+  font-size: 14px;
+  opacity: 0.9;
+  color: var(--white);
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-link {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.navbar-link:hover {
+  text-decoration: underline;
+}
+
+.btn-logout {
+  background: rgba(255,255,255,0.2);
+  color: var(--white);
+  border: none;
+  padding: 6px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-logout:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* ---- Badge ---- */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge-admin {
+  background: var(--badge-admin);
+  color: var(--badge-admin-text);
+}
+
+.badge-patient {
+  background: var(--badge-patient);
+  color: var(--badge-patient-text);
+}
+
+.badge-receptionist {
+  background: var(--badge-receptionist);
+  color: var(--badge-receptionist-text);
+}
+
+.badge-doctor {
+  background: var(--badge-doctor);
+  color: var(--badge-doctor-text);
+}
+
+.badge-waiting {
+  background: var(--badge-waiting);
+  color: var(--badge-waiting-text);
+}
+
+.badge-in-progress,
+.badge-in_progress {
+  background: var(--badge-in-progress);
+  color: var(--badge-in-progress-text);
+}
+
+.badge-done {
+  background: var(--badge-done);
+  color: var(--badge-done-text);
+}
+
+.badge-skipped {
+  background: var(--badge-skipped);
+  color: var(--badge-skipped-text);
+}
+
+/* ---- Login Page ---- */
+.login-bg {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary);
+}
+
+.login-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 40px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.login-card h1 {
+  font-size: 28px;
+  margin-bottom: 4px;
+  color: var(--black);
+}
+
+.login-card .subtitle {
+  color: var(--gray-text);
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+/* ---- Forms ---- */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--black);
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--gray-border);
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  color: var(--black);
+  background: var(--white);
+}
+
+.form-input:focus {
+  border-color: var(--primary);
+}
+
+.form-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--gray-border);
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  background: var(--white);
+  color: var(--black);
+}
+
+.form-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--gray-border);
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  color: var(--black);
+  background: var(--white);
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+.form-textarea:focus {
+  border-color: var(--primary);
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.form-row .form-group {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--gray-bg);
+  color: var(--black);
+  border: 1px solid var(--gray-border);
+}
+
+.btn-secondary:hover {
+  background: var(--gray-border);
+}
+
+.btn-danger {
+  background: #e53935;
+  color: var(--white);
+}
+
+.btn-danger:hover {
+  background: #c62828;
+}
+
+.btn-small {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* ---- Page Layout ---- */
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page-title {
+  font-size: 24px;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+/* ---- Cards ---- */
+.card {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.card h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: var(--black);
+}
+
+.card p {
+  color: var(--gray-text);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+/* ---- Tables ---- */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--black);
+  border-bottom: 2px solid var(--gray-border);
+}
+
+td {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--black);
+  border-bottom: 1px solid #f0f0f0;
+}
+
+tr:hover {
+  background: #fafafa;
+}
+
+/* ---- Info Grid (dashboard) ---- */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.info-item {
+  text-align: center;
+  padding: 20px;
+  background: var(--gray-bg);
+  border-radius: 8px;
+}
+
+.info-item .label {
+  font-size: 13px;
+  color: var(--gray-text);
+  margin-bottom: 4px;
+}
+
+.info-item .value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ---- Action Buttons Row ---- */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---- Quick Links ---- */
+.quick-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.quick-link {
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid var(--gray-border);
+  color: var(--black);
+  background: var(--white);
+}
+
+.quick-link:hover {
+  background: var(--gray-bg);
+}
+
+.quick-link-primary {
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+}
+
+.quick-link-primary:hover {
+  background: var(--primary-dark);
+}
+
+/* ---- Back Link ---- */
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--black);
+  text-decoration: none;
+  padding: 6px 12px;
+  border: 1px solid var(--gray-border);
+  border-radius: 6px;
+}
+
+.back-link:hover {
+  background: var(--gray-bg);
+}
+
+/* ---- Detail Items ---- */
+.detail-row {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--black);
+}
+
+.detail-row strong {
+  color: var(--black);
+}
+
+/* ---- Medicine Row ---- */
+.medicine-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.medicine-row .form-group {
+  flex: 1;
+  min-width: 140px;
+  margin-bottom: 0;
+}
+
+/* ---- Token Circle (TV Display) ---- */
+.token-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.token-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.token-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* ---- Messages ---- */
+.error-msg {
+  background: #fce4ec;
+  color: #c62828;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.success-msg {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* ---- Loading ---- */
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--gray-text);
+  font-size: 16px;
+}
+
+/* ---- Medicine Table ---- */
+.medicine-table {
+  margin-top: 8px;
+}
+
+.medicine-table th,
+.medicine-table td {
+  padding: 8px 12px;
+}
